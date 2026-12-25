@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>Ottawa hospital | Hospital Management</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" aria-label="Ottawa hospital home" data-page="dashboard">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+          <span class="brand-copy"><strong>Ottawa hospital</strong><small>HOSPITAL MANAGEMENT</small></span>
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-page="dashboard"><span class="nav-icon icon-grid" aria-hidden="true"></span>Overview</button>
+          <button class="nav-item" data-page="patients"><span class="nav-icon icon-person" aria-hidden="true"></span>Patients<span class="nav-count" id="patient-count">0</span></button>
+          <button class="nav-item" data-page="appointments"><span class="nav-icon icon-calendar" aria-hidden="true"></span>Appointments</button>
+          <button class="nav-item" data-page="team"><span class="nav-icon icon-team" aria-hidden="true"></span>Care team</button>
+          <button class="nav-item" data-page="emergency"><span class="nav-icon icon-emergency" aria-hidden="true">+</span>Emergency department<span class="nav-count" id="ed-count">0</span></button>
+          <button class="nav-item" data-page="laboratory"><span class="nav-icon icon-lab" aria-hidden="true">⌁</span>Laboratory<span class="nav-count" id="lab-count">0</span></button>
+          <button class="nav-item" data-page="admissions"><span class="nav-icon icon-bed" aria-hidden="true">+</span>Admissions &amp; discharges<span class="nav-count" id="admission-count">0</span></button>
+          <button class="nav-item" data-page="nursing"><span class="nav-icon icon-nurse" aria-hidden="true">✓</span>Nursing workflows<span class="nav-count" id="nursing-open-count">0</span></button>
+        </nav>
+
+        <div class="workspace-label nav-section-label">OPERATIONS</div>
+        <nav class="main-nav" aria-label="Operations navigation">
+          <button class="nav-item" data-page="modules"><span class="nav-icon icon-grid" aria-hidden="true"></span>More modules</button>
+          <button class="nav-item" data-page="audit"><span class="nav-icon icon-shield" aria-hidden="true"></span>Audit log</button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="privacy-card">
+          <span class="privacy-icon" aria-hidden="true">✳</span>
+          <strong>Privacy first</strong>
+          <p>Demo workspace. No patient data is saved or sent anywhere.</p>
+          <span class="privacy-status"><i></i> Local session only</span>
+        </div>
+        <button class="profile-button" aria-label="Signed in as Jordan Lee">
+          <span class="avatar avatar-purple">JL</span>
+          <span class="profile-copy"><strong>Jordan Lee</strong><small>Administrator</small></span>
+          <span class="profile-more" aria-hidden="true">···</span>
+        </button>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation"><span></span><span></span><span></span></button>
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Overview</strong></div>
+          <div class="topbar-actions">
+            <label class="global-search">
+              <span class="search-icon" aria-hidden="true"></span>
+              <input id="global-search" type="search" placeholder="Search patients..." aria-label="Search patients" />
+              <kbd>⌘ K</kbd>
+            </label>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Enable dark mode" aria-pressed="false">
+              <span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span>
+            </button>
+            <button class="icon-button notification-button" aria-label="Notifications"><span class="bell-icon" aria-hidden="true"></span><i></i></button>
+            <span class="topbar-divider"></span>
+            <span class="today-label" id="today-label"></span>
+          </div>
+        </header>
+
+        <div class="demo-banner"><span class="banner-dot"></span><strong>DEMO ENVIRONMENT</strong><span>Use fictional data only. Records reset when you refresh.</span></div>
+
+        <section class="page-view active" id="page-dashboard" aria-labelledby="page-title">
+          <div class="page-heading">
+            <div><p class="eyebrow" id="date-greeting">MONDAY, OCTOBER 6</p><h1 id="page-title">Good morning, Jordan <span class="wave">✦</span></h1><p class="page-subtitle">Here’s what’s happening at your hospital today.</p></div>
+            <button class="button button-primary" data-action="new-appointment"><span class="plus">+</span> New appointment</button>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span class="stat-label">Total patients</span><span class="stat-symbol symbol-blue"><span class="icon-person"></span></span></div><div class="stat-number" id="stat-patients">0</div><div class="stat-foot"><span class="trend-up">↗ 12.8%</span><span>vs. last month</span></div><div class="sparkline spark-blue" aria-hidden="true"><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 25 C12 23 12 16 25 19 S38 24 49 15 S63 13 73 16 S84 5 100 4"></path></svg></div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-label">Appointments today</span><span class="stat-symbol symbol-green"><span class="icon-calendar"></span></span></div><div class="stat-number" id="stat-appointments">0</div><div class="stat-foot"><span class="stat-neutral">Across all departments</span></div><div class="sparkline spark-green" aria-hidden="true"><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 23 C12 21 15 12 26 17 S38 24 50 13 S64 17 75 11 S88 8 100 5"></path></svg></div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-label">Care team</span><span class="stat-symbol symbol-lilac"><span class="icon-team"></span></span></div><div class="stat-number" id="stat-team">0</div><div class="stat-foot"><span class="stat-neutral">Active practitioners</span></div><div class="sparkline spark-lilac" aria-hidden="true"><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 19 C15 13 18 17 29 13 S45 20 55 12 S68 17 77 9 S91 12 100 4"></path></svg></div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-label">Pending check-ins</span><span class="stat-symbol symbol-amber"><span class="icon-clock"></span></span></div><div class="stat-number" id="stat-pending">0</div><div class="stat-foot"><span class="stat-neutral">Awaiting patient arrival</span></div><div class="sparkline spark-amber" aria-hidden="true"><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 23 C12 21 18 18 28 19 S43 9 54 15 S67 12 76 14 S90 6 100 8"></path></svg></div></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel appointments-panel">
+              <div class="panel-heading"><div><h2>Today’s appointments</h2><p class="panel-subtitle">Your schedule at a glance</p></div><button class="text-link" data-page="appointments">View all <span>→</span></button></div>
+              <div class="table-wrap"><table class="data-table schedule-table"><thead><tr><th>TIME</th><th>PATIENT</th><th>PROVIDER</th><th>TYPE</th><th>STATUS</th></tr></thead><tbody id="dashboard-appointments"></tbody></table></div>
+              <div class="empty-state hidden" id="dashboard-appointments-empty"><span class="empty-icon">◷</span><strong>No appointments scheduled</strong><span>Create an appointment to get started.</span></div>
+            </section>
+            <section class="panel activity-panel">
+              <div class="panel-heading"><div><h2>Recent activity</h2><p class="panel-subtitle">Latest updates from your team</p></div><button class="text-link" data-page="audit">Audit log <span>→</span></button></div>
+              <div class="activity-list" id="dashboard-activity"></div>
+            </section>
+          </div>
+          <div class="dashboard-lower-grid">
+            <section class="panel department-panel">
+              <div class="panel-heading"><div><h2>Appointments by department</h2><p class="panel-subtitle">Today’s scheduled visits</p></div><span class="soft-tag">TODAY</span></div>
+              <div class="department-list" id="department-list"></div>
+            </section>
+            <section class="panel team-highlight-panel">
+              <div class="panel-heading"><div><h2>Care team on duty</h2><p class="panel-subtitle">Available practitioners</p></div><button class="text-link" data-page="team">View team <span>→</span></button></div>
+              <div class="team-highlight-list" id="team-highlight"></div>
+            </section>
+          </div>
+          <section class="panel dashboard-discharges-panel">
+            <div class="panel-heading"><div><h2>Recent discharges</h2><p class="panel-subtitle">Patients recently discharged in this demo.</p></div><button class="text-link" data-page="admissions">View admissions <span>→</span></button></div>
+            <div class="table-wrap"><table class="data-table"><thead><tr><th>DISCHARGED</th><th>PATIENT</th><th>SERVICE</th><th>ADMISSION</th><th>STATUS</th></tr></thead><tbody id="dashboard-discharges"></tbody></table></div>
+            <div class="empty-state hidden" id="dashboard-discharges-empty"><span class="empty-icon">✓</span><strong>No discharges yet</strong><span>Discharged demo admissions will appear here.</span></div>
+          </section>
+        </section>
+
+        <section class="page-view" id="page-patients" aria-labelledby="patients-title">
+          <div class="page-heading"><div><p class="eyebrow">PATIENT SERVICES</p><h1 id="patients-title">Patients</h1><p class="page-subtitle">Manage registrations and patient profiles.</p></div><button class="button button-primary" data-action="new-patient"><span class="plus">+</span> Register patient</button></div>
+          <section class="panel listing-panel">
+            <div class="listing-toolbar"><div><h2>Patient directory</h2><p class="panel-subtitle" id="patient-summary">0 registered patients</p></div><label class="table-search"><span class="search-icon" aria-hidden="true"></span><input id="patient-search" type="search" placeholder="Search name or patient ID..." aria-label="Search patients" /></label></div>
+            <div class="table-wrap"><table class="data-table"><thead><tr><th>PATIENT</th><th>PATIENT ID</th><th>DATE OF BIRTH</th><th>PHONE</th><th>LAST VISIT</th><th></th></tr></thead><tbody id="patient-table"></tbody></table></div>
+            <div class="empty-state hidden" id="patients-empty"><span class="empty-icon">＋</span><strong>No patients found</strong><span>Try a different search or register a new patient.</span></div>
+          </section>
+        </section>
+
+        <section class="page-view" id="page-appointments" aria-labelledby="appointments-title">
+          <div class="page-heading"><div><p class="eyebrow">PATIENT SERVICES</p><h1 id="appointments-title">Appointments</h1><p class="page-subtitle">Schedule and manage patient visits.</p></div><button class="button button-primary" data-action="new-appointment"><span class="plus">+</span> New appointment</button></div>
+          <section class="panel listing-panel">
+            <div class="listing-toolbar"><div><h2>Appointment schedule</h2><p class="panel-subtitle" id="appointment-summary">0 appointments</p></div><label class="table-search"><span class="search-icon" aria-hidden="true"></span><input id="appointment-search" type="search" placeholder="Search patient or provider..." aria-label="Search appointments" /></label></div>
+            <section class="appointment-calendar" aria-label="Appointment calendar">
+              <div class="calendar-toolbar">
+                <div class="calendar-title-group"><h2 id="calendar-range-label" aria-live="polite">Appointment calendar</h2><span class="calendar-department-label" id="calendar-department-label"></span></div>
+                <div class="calendar-controls">
+                  <button class="calendar-today" id="calendar-today" type="button">Today</button>
+                  <button class="calendar-nav" id="calendar-previous" type="button" aria-label="Previous period">‹</button>
+                  <button class="calendar-nav" id="calendar-next" type="button" aria-label="Next period">›</button>
+                  <button class="calendar-expand-button" type="button" data-expand-calendar="#page-appointments .appointment-calendar" aria-expanded="false">Expand calendar</button>
+                  <div class="calendar-view-switch" aria-label="Calendar view">
+                    <button type="button" data-calendar-view="day">Day</button><button type="button" data-calendar-view="week">Week</button><button type="button" data-calendar-view="month">Month</button>
+                  </div>
+                </div>
+              </div>
+              <div class="calendar-filters">
+                <label>Doctor<select id="calendar-doctor-filter"><option value="">All doctors</option></select></label>
+                <label>Department<select id="calendar-department-filter"><option value="">All departments</option></select></label>
+                <label>Date<input id="calendar-date-filter" type="date" /></label>
+                <label>Slot length<select id="calendar-slot-length"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option></select></label>
+              </div>
+              <div class="calendar-legend" aria-label="Appointment statuses">
+                <span class="legend-booked">Booked</span><span class="legend-completed">Completed</span><span class="legend-cancelled">Cancelled</span><span class="legend-noshow">No-show</span>
+              </div>
+              <div class="calendar-grid" id="appointment-calendar-grid"></div>
+            </section>
+            <div class="table-wrap"><table class="data-table"><thead><tr><th>DATE &amp; TIME</th><th>PATIENT</th><th>PROVIDER</th><th>DEPARTMENT</th><th>VISIT TYPE</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="appointment-table"></tbody></table></div>
+            <div class="empty-state hidden" id="appointments-empty"><span class="empty-icon">◷</span><strong>No appointments found</strong><span>Try a different search or schedule a new appointment.</span></div>
+          </section>
+        </section>
+
+        <section class="page-view" id="page-team" aria-labelledby="team-title">
+          <div class="page-heading"><div><p class="eyebrow">HOSPITAL OPERATIONS</p><h1 id="team-title">Care team</h1><p class="page-subtitle">Practitioners and staff in your workspace.</p></div></div>
+          <div class="team-grid" id="team-grid"></div>
+        </section>
+
+        <section class="page-view" id="page-emergency" aria-labelledby="emergency-title">
+          <div class="page-heading"><div><p class="eyebrow">HOSPITAL OPERATIONS</p><h1 id="emergency-title">Emergency department</h1><p class="page-subtitle">Fictional triage queue and room board for demo use only.</p></div><button class="button button-primary" data-action="new-ed-arrival"><span class="plus">+</span> Record arrival</button></div>
+          <div class="ed-safety-banner"><span aria-hidden="true">!</span><div><strong>Simulation only</strong><p>Use fictional entries. Do not use this demo for real triage, diagnosis, treatment, or patient-care decisions.</p></div></div>
+          <div class="ed-stats-grid">
+            <article class="ed-stat-card"><span>Active arrivals</span><strong id="ed-active-count">0</strong><small>Not yet discharged</small></article>
+            <article class="ed-stat-card"><span>Awaiting triage</span><strong id="ed-waiting-count">0</strong><small>Demo queue count</small></article>
+            <article class="ed-stat-card"><span>In treatment</span><strong id="ed-treatment-count">0</strong><small>Demo status only</small></article>
+            <article class="ed-stat-card"><span>Rooms available</span><strong id="ed-rooms-count">0</strong><small>Of 4 demo rooms</small></article>
+          </div>
+          <section class="panel ed-queue-panel">
+            <div class="listing-toolbar"><div><h2>Arrival &amp; triage queue</h2><p class="panel-subtitle">Update demo status and assign a room.</p></div><label class="table-search"><span class="search-icon" aria-hidden="true"></span><input id="ed-search" type="search" placeholder="Search patient or concern..." aria-label="Search emergency arrivals" /></label></div>
+            <div class="table-wrap"><table class="data-table ed-queue-table"><thead><tr><th>ARRIVAL</th><th>PATIENT</th><th>PRESENTING CONCERN</th><th>ARRIVAL BY</th><th>TRIAGE</th><th>DEMO STATUS</th><th>ROOM</th></tr></thead><tbody id="ed-queue"></tbody></table></div>
+            <div class="empty-state hidden" id="ed-empty"><span class="empty-icon">＋</span><strong>No arrivals found</strong><span>Try another search or record a fictional arrival.</span></div>
+          </section>
+          <section class="panel ed-room-panel"><div class="panel-heading"><div><h2>Room board</h2><p class="panel-subtitle">Demo room assignment overview</p></div><span class="soft-tag">4 ROOMS</span></div><div class="ed-room-grid" id="ed-room-grid"></div></section>
+        </section>
+
+        <section class="page-view" id="page-laboratory" aria-labelledby="laboratory-title">
+          <div class="page-heading"><div><p class="eyebrow">CLINICAL SERVICES</p><h1 id="laboratory-title">Laboratory</h1><p class="page-subtitle">Fictional test-order and sample workflow for demo use only.</p></div><button class="button button-primary" data-action="new-lab-order"><span class="plus">+</span> New test order</button></div>
+          <div class="lab-safety-banner"><span aria-hidden="true">!</span><div><strong>Simulation only</strong><p>No real samples are collected or analyzed. This demo does not produce results or support clinical decisions.</p></div></div>
+          <div class="ed-stats-grid lab-stats-grid">
+            <article class="ed-stat-card"><span>Active orders</span><strong id="lab-active-count">0</strong><small>Open in demo queue</small></article>
+            <article class="ed-stat-card"><span>Awaiting collection</span><strong id="lab-ordered-count">0</strong><small>Demo status count</small></article>
+            <article class="ed-stat-card"><span>In progress</span><strong id="lab-progress-count">0</strong><small>Collected or processing</small></article>
+            <article class="ed-stat-card"><span>Completed</span><strong id="lab-complete-count">0</strong><small>Fictional results only</small></article>
+          </div>
+          <section class="panel lab-queue-panel">
+            <div class="listing-toolbar"><div><h2>Test order queue</h2><p class="panel-subtitle">Track fictional orders and sample workflow.</p></div><label class="table-search"><span class="search-icon" aria-hidden="true"></span><input id="lab-search" type="search" placeholder="Search patient, test, or order..." aria-label="Search laboratory orders" /></label></div>
+            <div class="table-wrap"><table class="data-table lab-queue-table"><thead><tr><th>ORDER / SAMPLE LABEL</th><th>PATIENT</th><th>TEST</th><th>SPECIMEN</th><th>REQUESTED BY</th><th>STATUS</th><th>FICTIONAL RESULT</th></tr></thead><tbody id="lab-queue"></tbody></table></div>
+            <div class="empty-state hidden" id="lab-empty"><span class="empty-icon">＋</span><strong>No test orders found</strong><span>Try another search or create a fictional demo order.</span></div>
+          </section>
+        </section>
+
+        <section class="page-view" id="page-admissions" aria-labelledby="admissions-title">
+          <div class="page-heading"><div><p class="eyebrow">PATIENT FLOW</p><h1 id="admissions-title">Admissions &amp; discharges</h1><p class="page-subtitle">Fictional inpatient movements and bed board for demo use only.</p></div><button class="button button-primary" data-action="new-admission"><span class="plus">+</span> Admit patient</button></div>
+          <div class="admissions-safety-banner"><span aria-hidden="true">!</span><div><strong>Simulation only</strong><p>Use fictional entries. This demo does not manage real beds, transfers, discharges, or patient care.</p></div></div>
+          <div class="ed-stats-grid admissions-stats-grid">
+            <article class="ed-stat-card"><span>Active admissions</span><strong id="admissions-active-count">0</strong><small>Not yet discharged</small></article>
+            <article class="ed-stat-card"><span>From emergency</span><strong id="admissions-ed-count">0</strong><small>ED demo handoffs</small></article>
+            <article class="ed-stat-card"><span>Transfers pending</span><strong id="admissions-transfer-count">0</strong><small>Demo status only</small></article>
+            <article class="ed-stat-card"><span>Beds available</span><strong id="admissions-beds-count">0</strong><small>Of 6 demo beds</small></article>
+          </div>
+          <section class="panel admissions-list-panel">
+            <div class="listing-toolbar"><div><h2>Inpatient movements</h2><p class="panel-subtitle">Assign beds and update demo admission status.</p></div><label class="table-search"><span class="search-icon" aria-hidden="true"></span><input id="admissions-search" type="search" placeholder="Search patient, service, or admission..." aria-label="Search admissions" /></label></div>
+            <div class="table-wrap"><table class="data-table admissions-table"><thead><tr><th>ADMISSION</th><th>PATIENT</th><th>ADMITTED</th><th>SERVICE</th><th>BED</th><th>STATUS</th></tr></thead><tbody id="admissions-queue"></tbody></table></div>
+            <div class="empty-state hidden" id="admissions-empty"><span class="empty-icon">＋</span><strong>No admissions found</strong><span>Try another search or add a fictional admission.</span></div>
+          </section>
+          <section class="panel admissions-beds-panel"><div class="panel-heading"><div><h2>Inpatient bed board</h2><p class="panel-subtitle">Demo bed assignment overview</p></div><span class="soft-tag">6 BEDS</span></div><div class="admissions-bed-grid" id="admissions-bed-grid"></div></section>
+        </section>
+
+        <section class="page-view" id="page-nursing" aria-labelledby="nursing-title">
+          <div class="page-heading"><div><p class="eyebrow">INPATIENT OPERATIONS</p><h1 id="nursing-title">Nursing workflows</h1><p class="page-subtitle">Fictional nursing task board and shift handover messages.</p></div><button class="button button-primary" data-action="new-nursing-task"><span class="plus">+</span> Add demo task</button></div>
+          <div class="nursing-safety-banner"><span aria-hidden="true">!</span><div><strong>Simulation only</strong><p>Use fictional entries. Tasks and handovers here are not clinical documentation and must not guide patient care.</p></div></div>
+          <div class="ed-stats-grid nursing-stats-grid">
+            <article class="ed-stat-card"><span>Open tasks</span><strong id="nursing-pending-count">0</strong><small>Awaiting action in demo</small></article>
+            <article class="ed-stat-card"><span>In progress</span><strong id="nursing-progress-count">0</strong><small>Demo task status</small></article>
+            <article class="ed-stat-card"><span>Completed</span><strong id="nursing-complete-count">0</strong><small>Current session</small></article>
+            <article class="ed-stat-card"><span>Active inpatients</span><strong id="nursing-inpatient-count">0</strong><small>Linked demo admissions</small></article>
+          </div>
+          <section class="panel nursing-task-panel">
+            <div class="listing-toolbar"><div><h2>Care task board</h2><p class="panel-subtitle">Operational demo tasks assigned to nursing staff.</p></div><label class="table-search"><span class="search-icon" aria-hidden="true"></span><input id="nursing-search" type="search" placeholder="Search patient, task, or nurse..." aria-label="Search nursing tasks" /></label></div>
+            <div class="table-wrap"><table class="data-table nursing-task-table"><thead><tr><th>DEMO TASK</th><th>PATIENT / BED</th><th>ASSIGNED NURSE</th><th>STATUS</th></tr></thead><tbody id="nursing-task-queue"></tbody></table></div>
+            <div class="empty-state hidden" id="nursing-tasks-empty"><span class="empty-icon">＋</span><strong>No tasks found</strong><span>Try another search or add a fictional demo task.</span></div>
+          </section>
+          <section class="panel handover-panel">
+            <div class="panel-heading"><div><h2>Shift handover</h2><p class="panel-subtitle">Session-only operational messages between demo nurses.</p></div></div>
+            <form id="handover-form" class="handover-form"><div class="form-field"><label for="handover-from">From nurse *</label><select id="handover-from" name="from" required></select></div><div class="form-field"><label for="handover-to">To nurse *</label><select id="handover-to" name="to" required></select></div><div class="form-field full"><label for="handover-message">Operational demo message *</label><textarea id="handover-message" name="message" required maxlength="240" placeholder="Example: demo handover complete; ward tasks reviewed."></textarea><span class="field-help">Do not enter patient-specific, identifying, or clinical information.</span></div><div class="handover-actions"><button class="button button-primary" type="submit">Add handover message</button></div></form>
+            <div class="handover-list" id="handover-list"></div>
+            <div class="empty-state hidden" id="handover-empty"><span>No handover messages in this session.</span></div>
+          </section>
+        </section>
+
+        <section class="page-view" id="page-modules" aria-labelledby="modules-title">
+          <div class="page-heading"><div><p class="eyebrow">HOSPITAL OPERATIONS</p><h1 id="modules-title">More modules</h1><p class="page-subtitle">Additional administrative, clinical-support, and patient-facing workflows.</p></div></div>
+          <div class="modules-safety-banner"><span aria-hidden="true">!</span><div><strong>Fictional demo workspace</strong><p>All entries are session-only examples. Do not enter real patient or health information. These screens are not connected to clinical systems, pharmacies, insurers, or payment services.</p></div></div>
+          <div class="module-directory" id="module-directory"></div>
+          <section class="module-workspace hidden" id="module-workspace" aria-live="polite">
+            <div class="module-workspace-heading"><div><button class="text-link module-back" data-action="module-directory">← All modules</button><p class="eyebrow" id="module-group"></p><h2 id="module-title">Module workspace</h2><p class="page-subtitle" id="module-description"></p></div><button class="button button-primary" data-action="new-module-record"><span class="plus">+</span> Add record</button></div>
+            <section class="panel module-calendar-panel hidden" id="module-calendar-panel">
+              <div class="calendar-toolbar"><div class="calendar-title-group"><h3 id="module-calendar-heading">Schedule calendar</h3><span class="calendar-department-label" id="module-calendar-caption"></span></div><div class="calendar-controls"><button class="calendar-today" id="module-calendar-today" type="button">Today</button><button class="calendar-nav" id="module-calendar-previous" type="button" aria-label="Previous period">‹</button><button class="calendar-nav" id="module-calendar-next" type="button" aria-label="Next period">›</button><button class="calendar-expand-button" type="button" data-expand-calendar="#module-calendar-panel" aria-expanded="false">Expand calendar</button><div class="calendar-view-switch" aria-label="Schedule calendar view"><button type="button" data-calendar-view="day">Day</button><button type="button" data-calendar-view="week">Week</button><button type="button" data-calendar-view="month">Month</button></div></div></div>
+              <div class="calendar-filters module-calendar-filters">
+                <label id="portal-patient-filter-wrap" class="hidden">Patient<select id="portal-patient-filter"></select></label>
+                <label id="calendar-module-department-wrap" class="hidden">Department<select id="calendar-module-department"><option value="">All departments</option></select></label>
+                <label id="calendar-theatre-room-wrap" class="hidden">Theatre room<select id="calendar-theatre-room"><option value="">All rooms</option><option>Theatre 1</option><option>Theatre 2</option><option>Theatre 3</option></select></label>
+              </div>
+              <div class="calendar-grid module-calendar-grid" id="module-calendar-grid"></div>
+              <div class="calendar-legend module-calendar-legend" id="module-calendar-legend"></div>
+            </section>
+            <div class="report-dashboard hidden" id="report-dashboard"></div>
+            <section class="panel listing-panel">
+              <div class="listing-toolbar"><div><h2 id="module-list-title">Module records</h2><p class="panel-subtitle" id="module-summary"></p></div><div class="module-toolbar-actions"><label class="table-search"><span class="search-icon" aria-hidden="true"></span><input id="module-search" type="search" placeholder="Search records..." aria-label="Search module records" /></label><button class="button button-secondary module-export" data-action="export-module" type="button">Export CSV</button></div></div>
+              <div class="table-wrap"><table class="data-table module-table"><thead id="module-table-head"><tr><th>REFERENCE</th></tr></thead><tbody id="module-table-body"></tbody></table></div>
+              <div class="empty-state hidden" id="module-empty"><span class="empty-icon">＋</span><strong>No records found</strong><span>Try another search or add a demo record.</span></div>
+            </section>
+            <p class="module-notice" id="module-notice"></p>
+          </section>
+        </section>
+
+        <section class="page-view" id="page-audit" aria-labelledby="audit-title">
+          <div class="page-heading"><div><p class="eyebrow">HOSPITAL OPERATIONS</p><h1 id="audit-title">Audit log</h1><p class="page-subtitle">A session-only record of activity in this demo.</p></div><span class="audit-lock"><span class="icon-shield"></span> Session activity</span></div>
+          <section class="panel listing-panel">
+            <div class="listing-toolbar"><div><h2>Activity history</h2><p class="panel-subtitle">New events appear here during this session.</p></div></div>
+            <div class="audit-list" id="audit-list"></div>
+          </section>
+        </section>
+
+        <footer class="app-footer"><span>Ottawa hospital <span class="footer-dot">·</span> Hospital management workspace</span><span><span class="footer-lock">▣</span> Demo only · Do not enter real patient information</span></footer>
+      </main>
+    </div>
+    <div class="modal-root" id="modal-root"></div>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
