@@ -29,23 +29,25 @@ Prerequisites: Terraform 1.5+, AWS CLI, and AWS credentials with permission to m
 
 The workflow in [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) builds the image on a GitHub-hosted runner, pushes `latest` and the commit SHA tags to ECR, and forces ECS to deploy the new image when code is pushed to `main`. It also supports a manual run from the GitHub Actions tab. Pushing to `dev` for review does not automatically deploy; deployment runs after changes reach `main`.
 
-1. Push this project to a GitHub repository. The workflow assumes the ECR repository, ECS cluster, and ECS service have already been created by Terraform.
+1. Push this project to a GitHub repository.
 2. In AWS IAM, create an OpenID Connect identity provider for `https://token.actions.githubusercontent.com` (audience `sts.amazonaws.com`) if the account does not already have one.
 3. Create an IAM role trusted for your GitHub repository only. Its trust policy should use `sts:AssumeRoleWithWebIdentity`, audience `sts.amazonaws.com`, and a subject restricted to `repo:OWNER/REPOSITORY:ref:refs/heads/main` (replace `OWNER/REPOSITORY` with your GitHub owner and repository). Do not use AWS root access keys.
-4. Attach a permissions policy to that role allowing `ecr:GetAuthorizationToken` on `*`; `ecr:BatchCheckLayerAvailability`, `ecr:BatchGetImage`, `ecr:CompleteLayerUpload`, `ecr:InitiateLayerUpload`, `ecr:PutImage`, and `ecr:UploadLayerPart` on `arn:aws:ecr:us-east-1:382045063185:repository/clarity-health-demo`; and `ecs:UpdateService` on `arn:aws:ecs:us-east-1:382045063185:service/clarity-health-demo-cluster/clarity-health-demo-service`.
+4. Attach a permissions policy to that role allowing `ecr:GetAuthorizationToken` on `*`; `ecr:BatchCheckLayerAvailability`, `ecr:BatchGetImage`, `ecr:CompleteLayerUpload`, `ecr:InitiateLayerUpload`, `ecr:PutImage`, and `ecr:UploadLayerPart` on `arn:aws:ecr:us-east-1:YOUR_AWS_ACCOUNT_ID:repository/clarity-health-demo`; and `ecs:UpdateService` on `arn:aws:ecs:us-east-1:YOUR_AWS_ACCOUNT_ID:service/clarity-health-demo-cluster/clarity-health-demo-service`. Replace `YOUR_AWS_ACCOUNT_ID` with the 12-digit account ID that will run this stack.
 5. In the GitHub repository, add an Actions repository secret named `AWS_DEPLOY_ROLE_ARN` with the ARN of that IAM role.
-6. Merge changes into `main` to trigger a deployment, or run **Build and deploy to ECS** manually from the Actions tab. Check the workflow run and then open the load balancer URL.
+6. Create the ECR repository with the Terraform command below. In the Actions tab, run **Build and deploy to ECS** on the `main` branch with **Update ECS after publishing** turned off. This first run publishes the image without trying to update a service that does not exist yet.
+7. Run the full Terraform apply below to create the network and ECS service using that image.
+8. Run the workflow manually again with **Update ECS after publishing** on, or push a later change to `main`. Then check the workflow run and open the load balancer URL.
 
 The workflow uses GitHub OIDC short-lived credentials; it does not require storing AWS access keys or installing Docker locally. Update the workflow and IAM policy together if you change the AWS region or Terraform resource names.
 
-Create the image repository first:
+Create the image repository first. Run Terraform from the repository root with AWS credentials that can manage the stack:
 
 ```sh
 terraform init
 terraform apply -target=module.container_registry -var="aws_region=us-east-1"
 ```
 
-Build and publish the image to the new repository:
+The first GitHub Actions run publishes the image. If you prefer to publish it locally instead, use:
 
 ```sh
 AWS_REGION=us-east-1

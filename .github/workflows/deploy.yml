@@ -5,6 +5,12 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      deploy_to_ecs:
+        description: "Update ECS after publishing (disable for the first image, before ECS exists)"
+        required: true
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -50,6 +56,7 @@ jobs:
             ${{ steps.ecr-login.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ github.sha }}
 
       - name: Deploy image to ECS
+        if: github.event_name == 'push' || inputs.deploy_to_ecs
         run: |
           aws ecs update-service \
             --cluster "$ECS_CLUSTER" \
